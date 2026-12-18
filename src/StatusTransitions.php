@@ -28,6 +28,13 @@ use Kirby\Exception\AbilityException;
 final class StatusTransitions
 {
     /**
+     * Page and status of the change that `force()` makes
+     *
+     * @var array{string, string}|null
+     */
+    private static array|null $forced = null;
+
+    /**
      * Statuses the page can change to, including its current one,
      * or `null` if its current status sets no `to`
      *
@@ -52,6 +59,26 @@ final class StatusTransitions
     }
 
     /**
+     * Changes the status although `to` does not name it, for code that is
+     * the step itself, such as a button that sends a page. The permissions
+     * and other checks of Kirby still apply.
+     *
+     * @template T of Page
+     * @param T $page
+     * @return T
+     */
+    public static function force(Page $page, string $status): Page
+    {
+        self::$forced = [$page->id(), $status];
+
+        try {
+            return $page->changeStatus($status);
+        } finally {
+            self::$forced = null;
+        }
+    }
+
+    /**
      * Throws if the page cannot change to the status
      *
      * @throws AbilityException
@@ -60,7 +87,11 @@ final class StatusTransitions
     {
         $allowed = static::allowed($page);
 
-        if ($allowed === null || in_array($status, $allowed, true) === true) {
+        if (
+            $allowed === null ||
+            in_array($status, $allowed, true) === true ||
+            self::$forced === [$page->id(), $status]
+        ) {
             return;
         }
 

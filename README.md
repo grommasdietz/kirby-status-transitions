@@ -47,8 +47,20 @@ A page can always keep its current status, e.g. to change the position of a list
 ## Behavior
 
 - The status dialog only offers the current status and the ones in `to`
-- `page.changeStatus:before` refuses every other status, so the rule also applies to the API and to `$page->changeStatus()` in code, for every user
+- `page.changeStatus:before` refuses every other status, so the rule also applies to the API and to `$page->changeStatus()` in code, for every user. Only [`force()`](#steps-that-only-code-takes) can skip it
 - The error names both statuses with their labels, e.g. “The status cannot change from “Active” to “Draft””
+
+### Steps that only code takes
+
+A status can be left out of `to`, so that only code sets it. The plugin for that step calls `force()` instead of `changeStatus()`:
+
+```php
+use GrommasDietz\StatusTransitions\StatusTransitions;
+
+$page = StatusTransitions::force($page, 'listed');
+```
+
+This applies to this page and this change only. In this project, the button of [custom-button-send](../custom-button-send/README.md) marks a document as sent this way.
 
 Permissions stay with Kirby: `options.changeStatus` still decides who may change the status at all.
 
