@@ -3,7 +3,7 @@
     "description": "Limits the statuses a page can change to, by its blueprint",
     "version": "1.0.0",
     "type": "kirby-plugin",
-    "license": "proprietary",
+    "license": "MIT",
     "authors": [
         {
             "name": "Grommas Dietz",
