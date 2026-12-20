@@ -2,7 +2,8 @@
 
 ## Users
 
-- [Usage](./usage/index.md): Installation, options and blueprints
+- [Usage](./usage/index.md): The `to` option and the steps that only code takes
+- [Architecture](./usage/architecture.md): How the plugin builds on Kirby
 
 ## Contributors
 

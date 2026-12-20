@@ -1,18 +1,16 @@
 # Agent guide
 
-Office plugin of Grommas Dietz, in a repository of its own since 2026-12-20. It keeps the shared workflow below and adds its own rules above it.
+Repository guide for the Kirby Status Transitions plugin (`grommasdietz/status-transitions`).
 
-## Plugin rules
+## Status Transitions rules
 
-- Plugin entry: `index.php` registers `App::plugin('grommasdietz/status-transitions', ...)`. PHP classes live in `lib/` under `GrommasDietz\StatusTransitions\`.
-- Keep the handle `grommasdietz/status-transitions`, its options `grommasdietz.status-transitions.*` and the names of blueprints, fields and stored values stable. Sites already configure and store them.
-- **One distribution policy.** Dependency-free plugins may use GitHub tag archives. Plugins with unbundled runtime dependencies are Composer-only. Do not upload redundant source or vendor-inclusive ZIP assets.
-- **Synchronized versions.** The Git tag, `composer.json` and the private tooling-only `package.json` contain the same version. Semantic Release updates them together. Releases stay off in `ci.yml` until the plugin is published.
-- Playground: `playground/` is a disposable Kirby site for the browser tests and for trying the plugin. Keep fixtures under `playground/site/**` minimal.
-- Root PHP tests stay self-contained through root Composer dev dependencies. Use the playground install only for application and browser tests.
-- Add new plugin folders and fixtures to `psalm.xml.dist` when they contain PHP that Psalm should inspect.
-- Commitlint enforces the commit format. The editor does not prefill commit messages.
-- Before sharing or releasing an archive, run `pnpm run docs:verify` and `pnpm run test:archive`. State any intentionally skipped suite in the PR description.
+- **Keep it ready-to-install.** Composer and GitHub tag-archive installs must work without running `composer` or `npm`.
+- Plugin entry: `index.php` registers `App::plugin('grommasdietz/status-transitions', ...)`. PHP code lives under `lib` (namespace `GrommasDietz\\StatusTransitions\\`).
+- The plugin has no Panel code, so there is no build.
+- Keep the handle `grommasdietz/status-transitions`, its options and translations `grommasdietz.status-transitions.*` and the names of blueprints, fields and stored values stable. Sites configure and store them.
+- `playground` is the self-contained Kirby site for integration and browser tests.
+- Focused commands: `pnpm lint`, `pnpm run test:browser`, `composer test` and `composer psalm`.
+- Release process: [docs/maintenance/workflow.md](docs/maintenance/workflow.md). Contributor workflow: [CONTRIBUTING.md](CONTRIBUTING.md). Security policy: [SECURITY.md](SECURITY.md).
 
 <!-- shared:kirby-plugin-workflow — identical in every Grommas Dietz Kirby plugin repository. Change it in kirby-plugin first, then copy it unchanged. -->
 
