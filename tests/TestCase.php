@@ -1,11 +1,11 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace GrommasDietz\StatusTransitions\Tests;
 
-use Kirby\Cms\App;
 use GrommasDietz\StatusTransitions\Tests\Support\TestEnvironment;
+use Kirby\Cms\App;
 use PHPUnit\Framework\TestCase as BaseTestCase;
 
 /**
